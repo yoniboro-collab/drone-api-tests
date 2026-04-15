@@ -1,0 +1,12 @@
+drone_api_tests/
+├── configs/
+│   └── staging.yaml         # IP addresses and flight limits
+├── clients/
+│   ├── __init__.py
+│   ├── simulator_client.py   # Controls the Drone/SITL
+│   └── ground_station.py    # Reads Air-to-Ground messages
+├── tests/
+│   ├── __init__.py
+│   └── test_flight_scenarios.py
+├── conftest.py              # Shared fixtures and setup
+└── requirements.txt         # Dependencies

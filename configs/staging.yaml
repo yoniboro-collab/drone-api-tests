@@ -1,0 +1,7 @@
+simulator:
+  base_url: "http://drone-env:5000"
+  drone_id: "DRONE-01"
+
+ground_station:
+  base_url: "http://drone-env:5000"
+  timeout_seconds: 10

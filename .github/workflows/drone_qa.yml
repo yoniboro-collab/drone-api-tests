@@ -1,0 +1,32 @@
+name: Drone API QA Check
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  test-automation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 2. Start Drone Environment (Docker Compose)
+        run: |
+          # Start the Mock Drone/Sim in the background
+          docker-compose up -d drone-env
+          # Wait 5 seconds for the API to be ready
+          sleep 5
+
+      - name: 3. Run QA Automation Suite
+        run: |
+          # Run the test runner and exit with the test result code
+          docker-compose run --rm qa-runner pytest -v --html=reports/github_report.html --self-contained-html
+
+      - name: 4. Upload Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: drone-qa-report
+          path: reports/github_report.html
